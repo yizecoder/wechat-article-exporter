@@ -12,6 +12,19 @@ from .manifest import load_manifest, save_manifest
 from .models import ExportRecord
 
 
+def _configure_console_encoding() -> None:
+    """Use UTF-8 when the host console defaults to a legacy Windows code page."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            # Captured or already-closed streams may reject reconfiguration.
+            continue
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="wechat-export",
@@ -48,6 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _configure_console_encoding()
     args = build_parser().parse_args(argv)
     if args.delay < 0 or args.timeout <= 0 or args.retries < 0:
         print("参数错误：delay/retries 不能为负数，timeout 必须大于 0", file=sys.stderr)
