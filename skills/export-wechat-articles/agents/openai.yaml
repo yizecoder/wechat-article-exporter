@@ -1,0 +1,4 @@
+interface:
+  display_name: "导出微信公众号文章"
+  short_description: "批量验证并将公开微信公众号文章导出为便携 Markdown 文件"
+  default_prompt: "使用 $export-wechat-articles 验证链接输入并将公开微信公众号文章导出为本地 Markdown。"

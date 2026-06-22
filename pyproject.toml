@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-article-exporter"
+version = "0.1.0"
+description = "Export public WeChat Official Account articles to portable Markdown."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "html2text>=2024.2.26",
+  "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1,<4"]
+dev = ["ruff>=0.5,<1"]
+
+[project.scripts]
+wechat-export = "wechat_exporter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["local-data"]

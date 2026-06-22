@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# 本地输入、导出结果和历史脚本不进入公开仓库
+local-data/
+exports/
+*.xlsx
+~$*.xlsx
